@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сервис подарочных сертификатов для бьюти‑заведений</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Onest:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        --bg: #f5f6f7;
+        --text: #13151d;
+        --muted: #62697a;
+        --line: #e5e7ec;
+        --card: #ffffff;
+        --shadow: 0 18px 40px rgba(16, 24, 40, 0.08);
+        --radius-lg: 32px;
+        --radius-md: 22px;
+        --accent: #2b8cff;
+        --accent-2: #7b6cff;
+        --accent-3: #ff9d3a;
+        --accent-4: #5dc55a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", "Onest", "Segoe UI", system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        padding-top: 84px;
+      }
+
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px 120px;
+      }
+
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(246, 247, 249, 0.9);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 24px;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(140deg, #8fc6ff, #6a86ff);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 10px 18px rgba(88, 134, 255, 0.35);
+      }
+
+      .nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #5c6475;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: #2b8cff;
+        color: white;
+        box-shadow: 0 12px 24px rgba(43, 140, 255, 0.25);
+      }
+
+      .btn-ghost {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        color: #2b8cff;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+        align-items: center;
+        margin-top: 28px;
+        background: #ffffff;
+        border-radius: 40px;
+        padding: 46px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero h1 {
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.05;
+        margin: 0 0 16px;
+        letter-spacing: -0.6px;
+      }
+
+      .hero p {
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 0 0 24px;
+        max-width: 620px;
+      }
+
+      .certificate {
+        background: #f7f8ff;
+        border-radius: 28px;
+        padding: 26px;
+        box-shadow: 0 18px 40px rgba(13, 16, 30, 0.08);
+        border: 1px solid #e8ebf6;
+        display: grid;
+        gap: 18px;
+      }
+
+      .cert-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+      }
+
+      .cert-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: #eef0ff;
+        display: grid;
+        place-items: center;
+        color: #5c5aff;
+        font-weight: 700;
+      }
+
+      .cert-amount {
+        background: linear-gradient(120deg, #6c6bff, #8479ff);
+        color: white;
+        border-radius: 18px;
+        padding: 18px 24px;
+        font-size: 34px;
+        font-weight: 700;
+        text-align: center;
+        box-shadow: 0 14px 24px rgba(92, 90, 255, 0.25);
+        letter-spacing: 1px;
+      }
+
+      .cert-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .cert-meta div {
+        border: 1px solid #e6e8f1;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 13px;
+        color: #5f657b;
+        background: #ffffff;
+      }
+
+      .cert-meta strong {
+        display: block;
+        margin-top: 4px;
+        color: #1b1f2e;
+        font-size: 15px;
+      }
+
+      .section {
+        margin-top: 70px;
+      }
+
+      .section-title {
+        font-size: clamp(28px, 3vw, 40px);
+        margin: 0 0 16px;
+        letter-spacing: -0.4px;
+        text-align: center;
+      }
+
+      .section-lead {
+        text-align: center;
+        color: var(--muted);
+        font-size: 17px;
+        margin: 0 auto 28px;
+        max-width: 760px;
+      }
+
+      .panel {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .category-card {
+        border: 1px solid #e6e8f1;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 10px 24px rgba(12, 16, 30, 0.06);
+      }
+
+      .category-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+        background: #eef0ff;
+        display: grid;
+        place-items: center;
+        color: #5c5aff;
+      }
+
+      .callout {
+        margin-top: 22px;
+        background: #fff4d4;
+        border-radius: 22px;
+        padding: 20px 22px;
+        color: #4a3d16;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .problem-section {
+        background: #f0f1f3;
+        border-radius: 40px;
+        padding: 50px 24px;
+      }
+
+      .problem-center {
+        max-width: 980px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .problem-title {
+        font-size: clamp(34px, 4vw, 50px);
+        margin: 0 0 20px;
+        letter-spacing: -0.6px;
+      }
+
+      .problem-block {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 14px 28px rgba(12, 16, 30, 0.08);
+      }
+
+      .problem-block h3 {
+        font-size: 26px;
+        margin: 0 0 8px;
+      }
+
+      .problem-block p {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .solution-grid {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .solution-card {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 30px 26px;
+        box-shadow: 0 16px 30px rgba(12, 16, 30, 0.08);
+        border: 1px solid #edf0f8;
+        text-align: center;
+        display: grid;
+        gap: 12px;
+      }
+
+      .solution-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        margin: 0 auto 6px;
+        display: grid;
+        place-items: center;
+        background: #f4f6ff;
+      }
+
+      .solution-icon svg {
+        width: 36px;
+        height: 36px;
+        stroke: #2b8cff;
+      }
+
+      .bento {
+        background: #ffffff;
+        border-radius: 36px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .bento-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .bento-item {
+        border-radius: 26px;
+        padding: 22px;
+        background: #f4f5f7;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .bento-item:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 16px 28px rgba(16, 24, 40, 0.12);
+      }
+
+      .bento-item h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+
+      .bento-item p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .bento-blue {
+        background: #2b8cff;
+        color: white;
+      }
+
+      .bento-blue p {
+        color: #e6f0ff;
+      }
+
+      .bento-orange {
+        background: #ff9d3a;
+        color: white;
+      }
+
+      .bento-orange p {
+        color: #fff1df;
+      }
+
+      .bento-violet {
+        background: #7b6cff;
+        color: white;
+      }
+
+      .bento-violet p {
+        color: #ece9ff;
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .benefit {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 16px;
+        align-items: start;
+        background: #ffffff;
+        border-radius: 26px;
+        padding: 22px;
+        box-shadow: 0 12px 24px rgba(16, 24, 40, 0.08);
+      }
+
+      .benefit-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: #ecf7ee;
+        display: grid;
+        place-items: center;
+      }
+
+      .benefit-icon svg {
+        width: 26px;
+        height: 26px;
+        stroke: #3aa55c;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .step-card {
+        border-radius: 26px;
+        padding: 22px;
+        background: #ffffff;
+        box-shadow: 0 12px 24px rgba(16, 24, 40, 0.08);
+      }
+
+      .step-card.blue {
+        background: #e8f2ff;
+      }
+
+      .step-card.violet {
+        background: #efeaff;
+      }
+
+      .step-card.green {
+        background: #e8f7ee;
+      }
+
+      .cta {
+        margin-top: 70px;
+        background: #ffffff;
+        border-radius: 36px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: clamp(30px, 3.2vw, 44px);
+        margin: 0 0 16px;
+      }
+
+      .cta p {
+        margin: 0 auto 24px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+
+      .cta-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 24px;
+      }
+
+      .cta-card {
+        border-radius: 26px;
+        padding: 26px;
+        background: #f5f6f8;
+        text-align: left;
+      }
+
+      .cta-card.primary {
+        background: #2b8cff;
+        color: white;
+      }
+
+      .cta-card.primary p {
+        color: #e6f0ff;
+      }
+
+      .cta-benefits {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+        color: #9aa1b2;
+        font-size: 13px;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 32px;
+        }
+
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .solution-grid,
+        .benefits,
+        .steps,
+        .cta-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .nav {
+          order: 3;
+        }
+
+        .cert-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">GC</div>
+          <div>Сертификаты 24/7</div>
+        </div>
+        <nav class="nav">
+          <a href="#for-whom">Для кого</a>
+          <a href="#problems">Проблемы</a>
+          <a href="#solution">Решение</a>
+          <a href="#service">Сервис</a>
+          <a href="#steps">Подключение</a>
+        </nav>
+        <div class="top-actions">
+          <a class="btn btn-ghost" href="#form">Получить демо</a>
+          <a class="btn btn-primary" href="#form">Оставить заявку</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page">
+      <div class="wrap">
+        <section class="hero fade-up">
+          <div>
+            <h1>Запускайте продажи без нагрузки на команду</h1>
+            <p>
+              Подключение без разработки и сложных интеграций. Сервис встраивается в ваш сайт и начинает
+              продавать 24/7.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#form">Подключить онлайн‑сертификаты</a>
+              <a class="btn btn-ghost" href="#service">Что входит</a>
+            </div>
+          </div>
+
+          <div class="certificate">
+            <div class="cert-header">
+              <div class="cert-icon">GC</div>
+              <div>
+                <div>Beauty Studio</div>
+                <div style="color: #7077a2; font-size: 13px;">Подарочный сертификат</div>
+              </div>
+            </div>
+            <div class="cert-amount">5 000 ₽</div>
+            <div class="cert-meta">
+              <div>Код сертификата<strong>CERT-2026-1842</strong></div>
+              <div>Действителен до<strong>29 июля 2026</strong></div>
+            </div>
+            <div style="text-align:center; color:#f5b301; font-size:18px;">★★★★★</div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="for-whom">
+          <h2 class="section-title">Для кого этот сервис</h2>
+          <div class="panel">
+            <div class="grid-3">
+              <div class="category-card">
+                <div class="category-icon">\u2606</div>
+                <div>Салоны красоты</div>
+              </div>
+              <div class="category-card">
+                <div class="category-icon">\u2715</div>
+                <div>Барбершопы</div>
+              </div>
+              <div class="category-card">
+                <div class="category-icon">\u223f</div>
+                <div>SPA‑центры</div>
+              </div>
+              <div class="category-card">
+                <div class="category-icon">\u273d</div>
+                <div>Студии массажа</div>
+              </div>
+              <div class="category-card">
+                <div class="category-icon">\u26a1</div>
+                <div>Косметологические клиники</div>
+              </div>
+              <div class="category-card">
+                <div class="category-icon">\u2605</div>
+                <div>Ногтевые студии</div>
+              </div>
+            </div>
+            <div class="callout">У вас уже есть сайт и трафик, но посетители не покупают сертификаты — нет удобной формы или её вообще нет.</div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="problems">
+          <div class="problem-section">
+            <div class="problem-center">
+              <div style="color:#a0a6b7; font-weight:600; letter-spacing:2px; font-size:12px;">ПРОБЛЕМЫ</div>
+              <h2 class="problem-title">Почему сейчас сертификаты продаются плохо?</h2>
+              <p class="section-lead">Продажи идут вручную: клиенту нужно писать или звонить, администраторы отвлекаются, а часть лидов теряется.</p>
+              <div class="grid-3">
+                <div class="problem-block">
+                  <h3>Зависимость от графика</h3>
+                  <p>Когда администратор занят, клиент не получает ответ и уходит.</p>
+                </div>
+                <div class="problem-block">
+                  <h3>Сайт не продаёт</h3>
+                  <p>Трафик есть, но нет понятного пути к покупке сертификата.</p>
+                </div>
+                <div class="problem-block">
+                  <h3>Много ручной работы</h3>
+                  <p>Объяснения, подтверждения и рассылка лежат на админах.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="solution">
+          <h2 class="section-title">Как продукт решает эти проблемы</h2>
+          <p class="section-lead">Онлайн‑канал, который работает вместо администратора.</p>
+          <div class="solution-grid">
+            <div class="solution-card">
+              <div class="solution-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9-2 4 4 0 0 1 1 8" />
+                  <path d="M9 14l2 2 4-4" />
+                </svg>
+              </div>
+              <strong>Продажи 24/7</strong>
+              <p>Клиент покупает сертификат через сайт в любое время.</p>
+            </div>
+            <div class="solution-card">
+              <div class="solution-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <strong>Минимальная нагрузка</strong>
+              <p>Администраторы не тратят время на объяснения и ручные подтверждения.</p>
+            </div>
+            <div class="solution-card">
+              <div class="solution-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M4 19V6" />
+                  <path d="M10 19V10" />
+                  <path d="M16 19V4" />
+                  <path d="M22 19H2" />
+                </svg>
+              </div>
+              <strong>Прозрачная статистика</strong>
+              <p>Видно, сколько сертификатов продано и какие источники работают.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="service">
+          <h2 class="section-title">Что входит в сервис</h2>
+          <div class="bento">
+            <div class="bento-grid">
+              <div class="bento-item bento-blue" style="grid-column: span 3;">
+                <h3>Онлайн‑модуль продажи</h3>
+                <p>Покупка сертификата в 2–3 клика, оплата картой.</p>
+              </div>
+              <div class="bento-item" style="grid-column: span 3;">
+                <h3>Интеграция с сайтом</h3>
+                <p>Встраиваем модуль в текущий сайт без переработки дизайна.</p>
+              </div>
+              <div class="bento-item" style="grid-column: span 2;">
+                <h3>Аналитика и отчёты</h3>
+                <p>Продажи, возвраты, источники трафика и динамика по неделям.</p>
+              </div>
+              <div class="bento-item bento-violet" style="grid-column: span 2;">
+                <h3>Индивидуальный дизайн</h3>
+                <p>Сертификат выглядит как ваш продукт.</p>
+              </div>
+              <div class="bento-item bento-orange" style="grid-column: span 2;">
+                <h3>Поддержка</h3>
+                <p>Помогаем на старте и после запуска.</p>
+              </div>
+              <div class="bento-item" style="grid-column: span 3;">
+                <h3>Безопасные оплаты</h3>
+                <p>Все операции проходят по банковским стандартам.</p>
+              </div>
+              <div class="bento-item" style="grid-column: span 3;">
+                <h3>Управление сертификатами</h3>
+                <p>Отслеживание статусов, сроков и списаний.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="benefits">
+          <h2 class="section-title">Почему это выгодно бизнесу</h2>
+          <div class="benefits">
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M3 12h5l2 3 4-7 2 4h5" />
+                </svg>
+              </div>
+              <div>
+                <strong>Рост среднего чека</strong>
+                <p>Подарки покупают на более крупные суммы, чем обычные визиты.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M12 3v18" />
+                  <path d="M6 9h12" />
+                  <path d="M6 15h12" />
+                </svg>
+              </div>
+              <div>
+                <strong>Экономия времени</strong>
+                <p>Администраторы освобождаются от ручной продажи сертификатов.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M4 12a8 8 0 1 0 16 0" />
+                  <path d="M12 4v4" />
+                </svg>
+              </div>
+              <div>
+                <strong>Дополнительный канал</strong>
+                <p>Сайт превращается в канал выручки, а не в визитку.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                  <path d="M3 12h18" />
+                  <path d="M7 8v8" />
+                  <path d="M12 6v12" />
+                  <path d="M17 9v6" />
+                </svg>
+              </div>
+              <div>
+                <strong>Прозрачная картина</strong>
+                <p>Понимаете, сколько денег дают сертификаты и когда растёт спрос.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section fade-up" id="steps">
+          <h2 class="section-title">Как выглядит процесс подключения?</h2>
+          <p class="section-lead">3 коротких шага без долгих согласований.</p>
+          <div class="steps">
+            <div class="step-card blue">
+              <strong>Заявка</strong>
+              <p style="color:#5f657b; margin:8px 0 0;">Оставляете контакты, мы уточняем формат и тариф.</p>
+            </div>
+            <div class="step-card violet">
+              <strong>Настройка</strong>
+              <p style="color:#5f657b; margin:8px 0 0;">Готовим дизайн сертификата и встраиваем модуль.</p>
+            </div>
+            <div class="step-card green">
+              <strong>Запуск</strong>
+              <p style="color:#5f657b; margin:8px 0 0;">Запускаем продажи и даём доступ к статистике.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta fade-up" id="form">
+          <h2>Готовы запустить онлайн‑сертификаты?</h2>
+          <p>Покажем демо, поможем с настройкой и дадим доступ к аналитике. Без разработки и долгих интеграций.</p>
+          <a class="btn btn-primary" href="mailto:hello@certs.beauty">Запросить демо</a>
+          <div class="cta-grid">
+            <div class="cta-card primary">
+              <h3>Тестовый запуск</h3>
+              <p>Минимальные обязательства, быстрый старт и первые продажи в онлайне.</p>
+            </div>
+            <div class="cta-card">
+              <h3>Полный запуск</h3>
+              <p>Индивидуальный дизайн сертификата, интеграция и поддержка команды.</p>
+            </div>
+          </div>
+          <div class="cta-benefits">
+            <div>4.8/5 по отзывам клиентов</div>
+            <div>Демо бесплатно</div>
+            <div>Запуск за 3–5 дней</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const items = document.querySelectorAll(".fade-up");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      items.forEach((item) => io.observe(item));
+    </script>
+  </body>
+</html>
