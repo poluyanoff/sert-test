@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9A3D"></stop>
+      <stop offset="100%" stop-color="#FF6A00"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#bgGradient)"></rect>
+
+  <!-- Icon group moved up -->
+  <g transform="translate(0, -20)">
+    <!-- Gift card -->
+    <rect x="136" y="216" width="240" height="140" rx="20" stroke="white" stroke-width="20" fill="none"></rect>
+
+    <!-- Ribbon -->
+    <line x1="256" y1="196" x2="256" y2="356" stroke="white" stroke-width="20" stroke-linecap="round"></line>
+
+    <!-- Bow knot -->
+    <circle cx="256" cy="196" r="12" fill="white"></circle>
+
+    <!-- Left loop -->
+    <path d="M256 196
+         C212 164, 176 196, 196 232
+         C216 268, 256 244, 256 196Z" fill="none" stroke="white" stroke-width="16" stroke-linejoin="round"></path>
+
+    <!-- Right loop -->
+    <path d="M256 196
+         C300 164, 336 196, 316 232
+         C296 268, 256 244, 256 196Z" fill="none" stroke="white" stroke-width="16" stroke-linejoin="round"></path>
+  </g>
+</svg>
